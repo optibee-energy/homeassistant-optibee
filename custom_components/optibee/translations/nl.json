@@ -1,0 +1,27 @@
+{
+  "config": {
+    "flow_title": "OptiBee Energy · {name}",
+    "step": {
+      "user": {
+        "title": "OptiBee Energy verbinden",
+        "description": "Controleer hieronder het adres van de gateway en plak daarna het koppeltoken.\n\nZo vind je het token: open OptiBee op je gateway, ga naar **Apps → Home Assistant → Logs** en kopieer de code na “HA pairing token:”. Staat die regel er niet meer, start de app dan opnieuw.",
+        "data": {
+          "base_url": "Gateway-adres",
+          "token": "Koppeltoken"
+        }
+      },
+      "confirm_address": {
+        "title": "Is het adres van je gateway veranderd?",
+        "description": "**{name}** antwoordt niet meer op {old_address}. Op {new_address} is een apparaat gevonden dat zegt deze gateway te zijn.\n\nBevestig alleen als het adres van je gateway echt is veranderd, bijvoorbeeld na een nieuwe router: Home Assistant stuurt het koppeltoken dan naar het nieuwe adres."
+      }
+    },
+    "error": {
+      "cannot_connect": "De OptiBee-gateway is niet bereikbaar. Controleer of het adres klopt en de gateway aan staat.",
+      "invalid_auth": "Dat koppeltoken is niet geaccepteerd. Kopieer het opnieuw uit de logs van de Home Assistant-app en probeer het nog eens."
+    },
+    "abort": {
+      "already_configured": "Deze OptiBee-gateway is al ingesteld.",
+      "address_updated": "Het adres van de gateway is bijgewerkt."
+    }
+  }
+}

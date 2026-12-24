@@ -1,0 +1,27 @@
+{
+  "config": {
+    "flow_title": "OptiBee Energy · {name}",
+    "step": {
+      "user": {
+        "title": "Connect OptiBee Energy",
+        "description": "Confirm the gateway address below, then paste the pairing token.\n\nTo find the token: open OptiBee on your gateway, go to **Apps → Home Assistant → Logs**, and copy the code shown after “HA pairing token:”. Restart the app if that line is no longer there.",
+        "data": {
+          "base_url": "Gateway address",
+          "token": "Pairing token"
+        }
+      },
+      "confirm_address": {
+        "title": "Has your gateway's address changed?",
+        "description": "**{name}** no longer answers at {old_address}. A device that says it is this gateway was found at {new_address}.\n\nConfirm only if your gateway's address really changed, for example after a router change: Home Assistant will send its pairing token to the new address."
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the OptiBee gateway. Check that the address is correct and the gateway is switched on.",
+      "invalid_auth": "That pairing token was not accepted. Copy it again from the Home Assistant app logs and try once more."
+    },
+    "abort": {
+      "already_configured": "This OptiBee gateway is already set up.",
+      "address_updated": "The gateway's address was updated."
+    }
+  }
+}

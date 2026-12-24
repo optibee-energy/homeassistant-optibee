@@ -1,0 +1,27 @@
+{
+  "config": {
+    "flow_title": "OptiBee Energy · {name}",
+    "step": {
+      "user": {
+        "title": "连接 OptiBee Energy",
+        "description": "确认下方的网关地址，然后粘贴配对令牌（pairing token）。\n\n获取令牌：在网关上打开 OptiBee，进入 **应用 → Home Assistant → 日志**，复制“HA pairing token:”后面的那串字符。如果找不到这一行，请重启该应用。",
+        "data": {
+          "base_url": "网关地址",
+          "token": "配对令牌"
+        }
+      },
+      "confirm_address": {
+        "title": "网关地址是否变了？",
+        "description": "**{name}** 在 {old_address} 已无响应。在 {new_address} 发现一台自称是该网关的设备。\n\n只有在网关地址确实变了时才确认，例如更换了路由器：确认后，Home Assistant 会把配对令牌发送到新地址。"
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接到 OptiBee 网关。请检查地址是否正确、网关是否已开机。",
+      "invalid_auth": "配对令牌未被接受。请从 Home Assistant 应用日志重新复制后再试。"
+    },
+    "abort": {
+      "already_configured": "这个 OptiBee 网关已经配置过了。",
+      "address_updated": "网关地址已更新。"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "config": {
+    "flow_title": "OptiBee Energy · {name}",
+    "step": {
+      "user": {
+        "title": "OptiBee Energy verbinden",
+        "description": "Bestätige die Gateway-Adresse unten und füge dann das Pairing-Token ein.\n\nSo findest du das Token: Öffne OptiBee auf deinem Gateway, gehe zu **Apps → Home Assistant → Logs** und kopiere den Code hinter „HA pairing token:“. Fehlt die Zeile, starte die App neu.",
+        "data": {
+          "base_url": "Gateway-Adresse",
+          "token": "Pairing-Token"
+        }
+      },
+      "confirm_address": {
+        "title": "Hat sich die Adresse deines Gateways geändert?",
+        "description": "**{name}** antwortet unter {old_address} nicht mehr. Ein Gerät, das sich als dieses Gateway ausgibt, wurde unter {new_address} gefunden.\n\nBestätige nur, wenn sich die Adresse deines Gateways wirklich geändert hat, zum Beispiel nach einem Routerwechsel: Home Assistant sendet das Pairing-Token dann an die neue Adresse."
+      }
+    },
+    "error": {
+      "cannot_connect": "Das OptiBee Gateway ist nicht erreichbar. Prüfe, ob die Adresse stimmt und das Gateway eingeschaltet ist.",
+      "invalid_auth": "Das Pairing-Token wurde nicht akzeptiert. Kopiere es erneut aus den Logs der Home Assistant App und versuche es noch einmal."
+    },
+    "abort": {
+      "already_configured": "Dieses OptiBee Gateway ist bereits eingerichtet.",
+      "address_updated": "Die Adresse des Gateways wurde aktualisiert."
+    }
+  }
+}
