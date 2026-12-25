@@ -65,7 +65,10 @@ class OptiBeeCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         """Start the push stream listener."""
         if self._stream_task is not None:
             return
-        self._stream_task = self.hass.async_create_task(self._stream_loop())
+        # A plain task would hold up the start of Home Assistant: it never ends.
+        self._stream_task = self.hass.async_create_background_task(
+            self._stream_loop(), f"{DOMAIN} stream"
+        )
 
     async def async_stop_stream(self) -> None:
         """Stop the push stream listener."""
