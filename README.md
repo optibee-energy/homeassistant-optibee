@@ -13,7 +13,7 @@ Beta. Works with OptiBee Energy gateways on your local network.
 - Zeroconf discovery: `_optibee._tcp.local.`
 - Config flow: supported
 - Push updates: WebSocket stream from the OptiBee adapter
-- HACS Custom Repository: supported
+- Install: Home Assistant Marketplace or HACS, as a custom repository
 - Pairing: paste the token shown in the Home Assistant app logs on the gateway
 
 ## Setup
@@ -38,7 +38,7 @@ integration in Home Assistant.
 
 ### 2. In Home Assistant
 
-1. Install this integration with HACS (see below), then restart Home Assistant.
+1. Install this integration (see [Install](#install)), then restart Home Assistant.
 2. Most gateways are discovered automatically: go to **Settings → Devices &
    services**; OptiBee appears under **Discovered** as
    **OptiBee Energy · &lt;your gateway&gt;**. Click **Add**. The gateway address is
@@ -50,15 +50,25 @@ integration in Home Assistant.
 Each gateway shows its own name (model and serial), so several OptiBee gateways
 on the same network stay easy to tell apart.
 
-## Install With HACS Custom Repository
+## Install
 
-1. Open HACS.
-2. Open Custom repositories.
-3. Add `https://github.com/optibee-energy/homeassistant-optibee`.
-4. Select category `Integration`.
-5. Install OptiBee.
-6. Restart Home Assistant.
-7. Follow **Setup → In Home Assistant** above.
+Both ways need a free GitHub account: Home Assistant asks you to connect it with a
+code the first time.
+
+### Home Assistant 2026.11 or newer: Marketplace
+
+1. Go to **Settings → Marketplace** and select **Add from link**.
+2. Enter `https://github.com/optibee-energy/homeassistant-optibee` and select **Add**.
+3. Open OptiBee and install it.
+4. Restart Home Assistant, then follow **Setup → In Home Assistant** above.
+
+### Older Home Assistant (2025.1 to 2026.10): HACS
+
+1. Open HACS, then the menu with the three dots → **Custom repositories**.
+2. Enter `https://github.com/optibee-energy/homeassistant-optibee`, choose the type
+   **Integration** and select **Add**.
+3. Open OptiBee and download it.
+4. Restart Home Assistant, then follow **Setup → In Home Assistant** above.
 
 ## Security
 
@@ -75,8 +85,8 @@ on the same network stay easy to tell apart.
 
 `custom_components/optibee/brand/` ships the OptiBee icon and logo with the
 integration. Home Assistant 2026.3 and newer prefer these local files over the
-Home Assistant brands CDN, so the integration is branded during the HACS beta
-without an entry in the brands repository.
+Home Assistant brands CDN, so the integration needs no entry
+in the brands repository.
 
 | File | Size | Used for |
 | --- | --- | --- |
