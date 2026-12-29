@@ -31,5 +31,4 @@ class OptiBeeSelect(OptiBeeEntityBase, SelectEntity):
         return None if value is None else str(value)
 
     async def async_select_option(self, option: str) -> None:
-        await self.coordinator.api.control(self._point.unique_id, option)
-        await self.coordinator.async_request_refresh()
+        await self._async_control(option)

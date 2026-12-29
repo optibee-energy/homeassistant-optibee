@@ -78,7 +78,6 @@ class OptiBeeState:
 
     value: Any
     quality: str | None = None
-    timestamp: str | None = None
     # Extra state attributes the gateway attaches (a device's problem sensor
     # lists its open alerts here).
     attributes: dict[str, Any] = field(default_factory=dict)
@@ -89,7 +88,6 @@ class OptiBeeState:
         return cls(
             value=data.get("value"),
             quality=data.get("quality"),
-            timestamp=data.get("ts"),
             attributes=attributes if isinstance(attributes, dict) else {},
         )
 

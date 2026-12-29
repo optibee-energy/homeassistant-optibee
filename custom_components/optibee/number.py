@@ -48,5 +48,4 @@ class OptiBeeNumber(OptiBeeEntityBase, NumberEntity):
         return self._point.device_class
 
     async def async_set_native_value(self, value: float) -> None:
-        await self.coordinator.api.control(self._point.unique_id, value)
-        await self.coordinator.async_request_refresh()
+        await self._async_control(value)

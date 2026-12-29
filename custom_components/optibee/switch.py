@@ -33,9 +33,7 @@ class OptiBeeSwitch(OptiBeeEntityBase, SwitchEntity):
         return bool(value)
 
     async def async_turn_on(self, **kwargs) -> None:
-        await self.coordinator.api.control(self._point.unique_id, True)
-        await self.coordinator.async_request_refresh()
+        await self._async_control(True)
 
     async def async_turn_off(self, **kwargs) -> None:
-        await self.coordinator.api.control(self._point.unique_id, False)
-        await self.coordinator.async_request_refresh()
+        await self._async_control(False)

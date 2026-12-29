@@ -7,11 +7,13 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import callback
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity import Entity, EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
+from .api import OptiBeeApiError
 from .const import DOMAIN
 from .coordinator import OptiBeeCoordinator
 from .models import OptiBeeDevice, OptiBeeEntity
@@ -86,15 +88,26 @@ class OptiBeeEntityBase(CoordinatorEntity[OptiBeeCoordinator]):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:
+        """Attributes that stay the same while the value does.
+
+        Home Assistant stores a row whenever the state or an attribute changes,
+        so the time of the gateway's sample is not one of them.
+        """
         state = self.coordinator.states_by_unique_id.get(self._point.unique_id)
         if state is None:
             return None
         attrs: dict[str, Any] = {**state.attributes, "capability_id": self._point.capability_id}
         if state.quality:
             attrs["quality"] = state.quality
-        if state.timestamp:
-            attrs["optibee_timestamp"] = state.timestamp
         return attrs
+
+    async def _async_control(self, value: Any) -> None:
+        """Send a new value to the gateway; a refusal reaches the user as text."""
+        try:
+            await self.coordinator.api.control(self._point.unique_id, value)
+        except OptiBeeApiError as err:
+            raise HomeAssistantError(str(err)) from err
+        await self.coordinator.async_request_refresh()
 
     @property
     def _native_value(self) -> Any:

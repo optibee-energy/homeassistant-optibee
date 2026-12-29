@@ -7,7 +7,7 @@ import logging
 from collections.abc import AsyncIterator
 from typing import Any
 
-from aiohttp import ClientError, ClientResponseError, ClientSession, WSMsgType
+from aiohttp import ClientError, ClientResponse, ClientSession, WSMsgType
 
 from .const import REQUEST_TIMEOUT
 
@@ -20,6 +20,21 @@ class OptiBeeApiError(Exception):
 
 class OptiBeeAuthError(OptiBeeApiError):
     """Authentication failed."""
+
+
+async def _error(response: ClientResponse) -> OptiBeeApiError:
+    """The gateway's own words when it gave any, so the user can act on them."""
+    message = None
+    try:
+        body = await response.json(content_type=None)
+        if isinstance(body, dict) and isinstance(body.get("message"), str):
+            message = body["message"]
+    except (ClientError, ValueError):
+        pass
+    # 403 with a message is a permission the owner has not given, not a bad token.
+    if response.status == 401 or (response.status == 403 and message is None):
+        return OptiBeeAuthError("OptiBee rejected the configured token")
+    return OptiBeeApiError(message or f"OptiBee API returned HTTP {response.status}")
 
 
 class OptiBeeApiClient:
@@ -69,15 +84,12 @@ class OptiBeeApiClient:
                 timeout=REQUEST_TIMEOUT,
                 **kwargs,
             ) as response:
-                if response.status in (401, 403):
-                    raise OptiBeeAuthError("OptiBee rejected the configured token")
-                response.raise_for_status()
+                if response.status >= 400:
+                    raise await _error(response)
                 data = await response.json()
                 if not isinstance(data, dict):
                     raise OptiBeeApiError("OptiBee returned a non-object JSON payload")
                 return data
-        except ClientResponseError as err:
-            raise OptiBeeApiError(f"OptiBee API returned HTTP {err.status}") from err
         except (asyncio.TimeoutError, ClientError, ValueError) as err:
             raise OptiBeeApiError(f"Cannot reach OptiBee: {err}") from err
 
